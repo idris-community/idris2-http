@@ -91,7 +91,7 @@ unwrap = fold (Return . Right) (go . runEitherT) (\x => Step x) where
     Right stream => stream
 
 wrap : (Functor f, MonadError e m) => HasIO m => Stream f IO (Either e ()) -> Stream f m ()
-wrap = fold (\case Right a => Return a; Left a => Effect $ throwError a) (Effect . delay . liftIO) (\x => Step x)
+wrap = fold (\case Right a => Return a; Left a => Effect $ throwError a) (\x => Effect $ liftIO x) (\x => Step x)
 
 ||| Send a HTTP request, returns a `HttpResponse` containing the status code and headers,
 ||| and also a stream of the content body from the response.
